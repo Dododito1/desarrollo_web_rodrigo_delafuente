@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bienvenido!</title>
+  <link rel="stylesheet" type="text/css" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a href="#" id="logo-link"><img id="logo-id" src="Animalia.png" alt="Logo EE 851" /></a>
+  </header>
+
+  <main>
+    <p id="bienvenida">
+        ¡Bienvenido a <strong>Animalia</strong>! 🌟<br>
+        Nuestra misión es ayudar a que cada mascota encuentre un hogar lleno de amor. Explora y encuentra a tu próximo compañero peludo. 🐶🐱
+    </p>
+
+    <div class="botones">
+      <button id="btn-inicio">Inicio</button>
+      <button id="btn-agregar-aviso">Agregar aviso de adopción</button>
+      <button id="btn-ver-listado">Ver listado de adopciones</button>
+      <button id="btn-estadisticas">Estadísticas</button>
+    </div>
+
+    <div id="portada-seccion" class="seccion">
+        <h2>ÚLTIMAS PUBLICACIONES DE MASCOTAS</h2>
+        <table id="tabla-principal">
+            <thead><tr><th>Fecha publicación</th><th>Comuna</th><th>Sector</th><th>Info</th><th>Foto</th></tr></thead>
+            <tbody>
+                <tr><td>2025-08-30<br>09:00</td><td>Recoleta</td><td>Cementerio General, acceso norte</td><td>1 Gato, 1 año</td><td><img src="gato3.jpg" alt="Gato 1 año" width="80"></td></tr>
+                <tr><td>2025-08-25<br>18:45</td><td>La Florida</td><td>Av. La Florida 9000</td><td>3 Perritos, 6 meses</td><td><img src="perros2.jpg" alt="Perritos 6 meses" width="80"></td></tr>
+                <tr><td>2025-08-22<br>10:15</td><td>Ñuñoa</td><td>Plaza Ñuñoa</td><td>1 Gato, 3 meses</td><td><img src="gato2.jpg" alt="Gato 3 meses" width="80"></td></tr>
+                <tr><td>2025-08-20<br>15:30</td><td>Providencia</td><td>Parque Bustamante</td><td>2 Perros, 1 año</td><td><img src="perro1.jpg" alt="Perros 1 año" width="80"></td></tr>
+                <tr><td>2025-08-18<br>12:00</td><td>Santiago</td><td>Beauchef 850, terraza</td><td>1 Gato, 2 meses</td><td><img src="gato1.jpg" alt="Gato 1" width="80"></td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div id="agregar-aviso-seccion" class="seccion" style="display:none;">
+        <h3>Agregar Aviso de Adopción</h3>
+        <form id="form-aviso" onsubmit="return false;">
+            <fieldset><legend>¿Dónde?</legend><label for="region">Región:</label><select id="region" name="region"></select><span class="error-mensaje" id="error-region"></span><label for="comuna">Comuna:</label><select id="comuna" name="comuna"></select><span class="error-mensaje" id="error-comuna"></span><label for="sector">Sector:</label><input type="text" id="sector" name="sector" maxlength="100"><span class="error-mensaje" id="error-sector"></span></fieldset>
+            <fieldset><legend>¿Contacto de esta publicación?</legend><label for="nombre">Nombre:</label><input type="text" id="nombre" name="nombre"><span class="error-mensaje" id="error-nombre"></span><label for="email">Email:</label><input type="email" id="email" name="email"><span class="error-mensaje" id="error-email"></span><label for="celular">Número de celular:</label><input type="tel" id="celular" name="celular" placeholder="+56912345678"><span class="error-mensaje" id="error-celular"></span></fieldset>
+            <fieldset><legend>¿Qué mascota ofrece en adopción?</legend><label for="tipo-mascota">Tipo:</label><select id="tipo-mascota" name="tipo-mascota"><option value="">Seleccione</option><option value="Perro">Perro</option><option value="Gato">Gato</option></select><span class="error-mensaje" id="error-tipo-mascota"></span><label for="cantidad">Cantidad:</label><input type="number" id="cantidad" name="cantidad" min="1"><span class="error-mensaje" id="error-cantidad"></span><label for="edad">Edad:</label><input type="number" id="edad" name="edad" min="1"><select id="unidad-medida-edad" name="unidad-medida-edad"><option value="">Seleccione</option><option value="meses">meses</option><option value="años">años</option></select><span class="error-mensaje" id="error-edad"></span><label for="foto">Foto:</label><div id="fotos-container"><input type="file" name="foto[]" accept="image/*"></div><span class="error-mensaje" id="error-foto"></span><button type="button" id="agregar-foto">Agregar otra foto</button></fieldset>
+            <button type="button" id="enviar-aviso">Agregar este aviso de adopción</button>
+        </form>
+    </div>
+
+    <div id="ver-listado-seccion" class="seccion" style="display:none;">
+        <h3>Listado de Adopciones</h3>
+        <table id="tabla-listado">
+            <thead>
+                <tr><th>Fecha Publicación</th><th>Fecha Entrega</th><th>Comuna</th><th>Info Mascota</th><th>Contacto</th><th>Total Fotos</th></tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+      </div>
+
+    <div id="detalle-aviso-seccion" class="seccion" style="display:none;">
+        </div>
+
+    <div id="estadisticas-seccion" class="seccion" style="display:none;">
+        <h3>Estadísticas de Adopción</h3>
+        <div class="chart-container"><h4>Avisos por Día</h4><canvas id="avisosPorDiaChart"></canvas></div>
+        <div class="chart-container"><h4>Total de Avisos por Tipo de Mascota</h4><canvas id="totalPorTipoChart"></canvas></div>
+        <div class="chart-container"><h4>Avisos Mensuales: Perros vs. Gatos</h4><canvas id="avisosMensualesChart"></canvas></div>
+        <a href="#" id="volver-portada-link">Volver a la portada</a>
+      </div>
+
+    <div id="foto-modal" class="modal" style="display:none;">
+      <div class="modal-contenido">
+        <img id="img-modal" src="" alt="Foto de mascota ampliada">
+        <button id="cerrar-modal">Cerrar</button>
+      </div>
+    </div>
+
+  </main>
+  
+  <script src="./datos_comuna.js"></script>
+  <script src="./select.js"></script>
+  <script src="./estadisticas.js"></script>
+  <script src="./listado.js"></script>
+  <script src="./validador.js"></script>
+</body>
+</html>
