@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Animalia - Adopción de Mascotas</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+  <header class="header">
+    <a th:href="@{/}"><img id="logo-id" th:src="@{/svg/Animalia.png}" alt="Logo de Animalia"></a>
+  </header>
+  <main>
+    <div class="botones">
+      <a th:href="@{/}"><button>Inicio</button></a>
+      <a th:href="@{/agregar-aviso}"><button>Agregar aviso de adopción</button></a>
+      <a th:href="@{/listado-avisos}"><button>Ver listado de adopciones</button></a>
+      <a th:href="@{/estadisticas}"><button>Estadísticas</button></a> 
+    </div>
+    
+    </main>
+  
+  </body>
+</html>

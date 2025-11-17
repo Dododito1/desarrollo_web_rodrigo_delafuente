@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Detalle Aviso ' + ${aviso.id}">Detalle Aviso</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="header">
+        <a th:href="@{/}"><img id="logo-id" th:src="@{/svg/Animalia.png}" alt="Logo de Animalia"></a>
+    </header>
+    <main>
+        <div class="botones">
+            <a th:href="@{/}" class="btn-nav">Inicio</a>
+            <a th:href="@{/agregar-aviso}" class="btn-nav">Agregar aviso de adopción</a>
+            <a th:href="@{/listado-avisos}" class="btn-nav">Ver listado de adopciones</a>
+            <a th:href="@{/estadisticas}" class="btn-nav">Estadísticas</a>
+        </div>
+
+        <div id="detalle-aviso-seccion">
+            <h3 th:text="${'Detalle de Aviso ID: ' + aviso.id}">Detalle de Aviso</h3>
+
+            <div class="flashes" th:if="${success}">
+                <div class="alert alert-success" th:text="${success}"></div>
+            </div>
+            <div class="flashes" th:if="${error}">
+                <div class="alert alert-danger" th:text="${error}"></div>
+            </div>
+
+            <div class="detalle-info">
+                <p><strong>Fecha Publicación:</strong> <span th:text="${#temporals.format(aviso.fechaIngreso, 'yyyy-MM-dd')}"></span></p>
+                <p><strong>Ubicación:</strong> <span th:text="${aviso.comuna.nombre + ', ' + aviso.comuna.region.nombre}"></span></p>
+                <p><strong>Sector:</strong> <span th:text="${aviso.sector != null ? aviso.sector : 'No especificado'}"></span></p>
+                <p><strong>Mascota:</strong> <span th:text="${aviso.cantidad + ' ' + aviso.tipo + '(s) de ' + aviso.edad + ' ' + (aviso.unidad_medida.name() == 'm' ? 'meses' : 'años')}"></span></p>
+                <p><strong>Descripción:</strong> <span th:text="${aviso.descripcion != null ? aviso.descripcion : 'Sin descripción.'}"></span></p>
+                
+                <h4>Contacto</h4>
+                <p><strong>Nombre:</strong> <span th:text="${aviso.nombre}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${aviso.email}"></span></p>
+                <p th:if="${aviso.celular != null && !aviso.celular.isEmpty()}"><strong>Celular:</strong> <span th:text="${aviso.celular}"></span></p>
+                
+                <div th:if="${aviso.contactos != null && !aviso.contactos.isEmpty()}">
+                    <strong>Otros medios:</strong>
+                    <ul>
+                        <li th:each="contacto : ${aviso.contactos}" th:text="${contacto.nombre.name() + ': ' + contacto.identificador}"></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detalle-fotos">
+                <img th:each="foto : ${aviso.fotos}" 
+                     th:src="@{'/uploads/' + ${foto.nombre_archivo}}" 
+                     alt="Foto de mascota" 
+                     class="foto-pequena">
+                <img th:if="${aviso.fotos == null || aviso.fotos.isEmpty()}"
+                     th:src="@{/svg/placeholder.png}" 
+                     alt="Sin Foto" 
+                     class="foto-pequena">
+            </div>
+        </div>
+
+        <div id="form-comentario-seccion">
+            <h4>Agregar Comentario</h4>
+            
+            <form th:action="@{'/detalle/' + ${aviso.id} + '/comentar'}" method="POST" novalidate>
+                <div>
+                    <label for="nombre_comentario">Nombre:</label>
+                    <input type="text" id="nombre_comentario" name="nombre" maxlength="80" required>
+                </div>
+                <div>
+                    <label for="texto_comentario">Comentario:</label>
+                    <textarea id="texto_comentario" name="texto" rows="4" maxlength="300" required></textarea>
+                </div>
+                <button type="submit">Enviar Comentario</button>
+            </form>
+        </div>
+
+        <div id="lista-comentarios">
+            <h4>Comentarios</h4>
+            <div th:if="${aviso.comentarios == null || aviso.comentarios.isEmpty()}">
+                <p>Aún no hay comentarios para este aviso.</p>
+            </div>
+            <div th:each="comentario : ${aviso.comentarios}" class="comentario">
+                <p><strong><span th:text="${comentario.nombre}"></span> dice:</strong></p>
+                <p th:text="${comentario.texto}"></p>
+                <p class="fecha-comentario" th:text="${#temporals.format(comentario.fecha, 'dd-MM-yyyy HH:mm')}"></p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

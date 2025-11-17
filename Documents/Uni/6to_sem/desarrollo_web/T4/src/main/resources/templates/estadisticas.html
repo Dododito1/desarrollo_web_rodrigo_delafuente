@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Estadísticas de Adopción</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a th:href="@{/}"><img id="logo-id" th:src="@{/svg/Animalia.png}" alt="Logo de Animalia"></a>
+    </header>
+    <main>
+        <div class="botones">
+            <a th:href="@{/}" class="btn-nav">Inicio</a>
+            <a th:href="@{/agregar-aviso}" class="btn-nav">Agregar aviso de adopción</a>
+            <a th:href="@{/listado-avisos}" class="btn-nav">Ver listado de adopciones</a>
+            <a th:href="@{/estadisticas}" class="btn-nav">Estadísticas</a>
+        </div>
+        <div id="estadisticas-seccion">
+            <h2>Estadísticas</h2>
+            
+            <div class="chart-container">
+                <h4>Avisos por Día</h4>
+                <canvas id="chartAvisosPorDia" width="400" height="200"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h4>Avisos por Tipo (Perros/Gatos)</h4>
+                <canvas id="chartAvisosPorTipo" width="400" height="200"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h4>Avisos por Mes (Perros vs Gatos)</h4>
+                <canvas id="chartAvisosPorMes" width="400" height="200"></canvas>
+            </div>
+
+        </div>
+    </main>
+    
+    <script th:src="@{/js/estadisticas.js}"></script>
+</body>
+</html>

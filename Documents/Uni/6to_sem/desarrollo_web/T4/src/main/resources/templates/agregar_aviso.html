@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Aviso</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    
+    <style>
+        .is-invalid {
+            border-color: #dc3545;
+            background-color: #fff3f3;
+        }
+        .error-msg {
+            color: #dc3545;
+            font-size: 0.9em;
+            display: block;
+        }
+        .global-errors {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            color: #a94442;
+            background-color: #f2dede;
+            border-color: #ebccd1;
+        }
+        .global-errors ul {
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a th:href="@{/}"><img id="logo-id" th:src="@{/svg/Animalia.png}" alt="Logo de Animalia"></a>
+    </header>
+    <main>
+        <div class="botones">
+            <a th:href="@{/}" class="btn-nav">Inicio</a>
+            <a th:href="@{/agregar-aviso}" class="btn-nav">Agregar aviso de adopción</a>
+            <a th:href="@{/listado-avisos}" class="btn-nav">Ver listado de adopciones</a>
+            <a th:href="@{/estadisticas}" class="btn-nav">Estadísticas</a>
+        </div>
+
+        <div id="agregar-aviso-seccion">
+            <h3>Formulario de Adopción</h3>
+            
+            <div th:if="${success}" class="flashes">
+                <div class="alert alert-success" th:text="${success}"></div>
+            </div>
+
+            <form id="form-aviso" 
+                  method="POST" 
+                  th:action="@{/agregar-aviso}" 
+                  th:object="${avisoFormDTO}" 
+                  enctype="multipart/form-data" 
+                  novalidate>
+                
+                <div th:if="${#fields.hasErrors('*')}" class="global-errors">
+                    <strong>Por favor, corrige los siguientes errores:</strong>
+                    <ul>
+                        <li th:each="err : ${#fields.allErrors()}" th:text="${err}">Error</li>
+                    </ul>
+                </div>
+
+                <label for="region">Región:</label>
+                <select id="region" th:classappend="${#fields.hasErrors('comuna')} ? 'is-invalid' : ''" required>
+                    <option value="">Seleccione una región</option>
+                    <option th:each="region : ${regiones}" 
+                            th:value="${region.id}" 
+                            th:text="${region.nombre}"
+                            th:selected="${selectedRegionId != null && region.id == selectedRegionId}">
+                        Región
+                    </option>
+                </select>
+                <span class="error-msg" th:if="${#fields.hasErrors('comuna')}" th:errors="*{comuna}"></span>
+                
+                <label for="comuna">Comuna:</label>
+                <select id="comuna" th:field="*{comuna}" th:errorclass="is-invalid" required>
+                    <option value="">Seleccione una comuna</option>
+                </select>
+                <span class="error-msg" th:if="${#fields.hasErrors('comuna') && #fields.errors('comuna').size() > 1}" th:errors="*{comuna}"></span>
+                
+                <label for="sector">Sector (opcional):</label>
+                <input type="text" id="sector" th:field="*{sector}" maxlength="100">
+                
+                <label for="nombre">Nombre de contacto:</label>
+                <input type="text" id="nombre" th:field="*{nombre}" th:errorclass="is-invalid" maxlength="200" required>
+                <span class="error-msg" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" th:field="*{email}" th:errorclass="is-invalid" required>
+                <span class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                
+                <label for="celular">Celular (ej: +56912345678):</label>
+                <input type="tel" id="celular" th:field="*{celular}" th:errorclass="is-invalid" placeholder="+56912345678">
+                <span class="error-msg" th:if="${#fields.hasErrors('celular')}" th:errors="*{celular}"></span>
+
+                <label for="tipo">Tipo de Mascota:</label>
+                <select id="tipo" th:field="*{tipo}" th:errorclass="is-invalid" required>
+                    <option value="">Seleccione</option>
+                    <option th:value="perro" th:text="Perro">Perro</option>
+                    <option th:value="gato" th:text="Gato">Gato</option>
+                    <option th:value="otro" th:text="Otro">Otro</option>
+                </select>
+                <span class="error-msg" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></span>
+
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" th:field="*{cantidad}" th:errorclass="is-invalid" min="1" required>
+                <span class="error-msg" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+
+                <label for="edad">Edad:</label>
+                <input type="number" id="edad" th:field="*{edad}" th:errorclass="is-invalid" min="0" required style="width: 70%;">
+                
+                <select id="unidad_medida" th:field="*{unidad_medida}" th:errorclass="is-invalid" required style="width: 28%;">
+                    <option value="">Unidad</option> 
+                    <option th:value="m" th:text="Meses">Meses</option>
+                    <option th:value="a" th:text="Años">Años</option>
+                </select>
+                <span class="error-msg" th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}"></span>
+                <span class="error-msg" th:if="${#fields.hasErrors('unidad_medida')}" th:errors="*{unidad_medida}"></span>
+
+                <label for="descripcion">Descripción (opcional):</label>
+                <textarea id="descripcion" th:field="*{descripcion}" rows="4"></textarea>
+
+                <label for="fotos">Fotos (hasta 5, máx 3MB c/u):</label>
+                <input type="file" id="fotos" name="foto" multiple accept="image/png, image/jpeg, image/gif">
+                <span class="error-msg"></span>
+                
+                <fieldset id="contact-methods">
+                    <legend>Medios de contacto (opcional)</legend>
+                    <div class="contact-row">
+                        <select name="contacto_nombre">
+                            <option value="whatsapp">Whatsapp</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="X">X (Twitter)</option>
+                            <option value="tiktok">Tiktok</option>
+                            <option value="otra">Otra</option>
+                        </select>
+                        <input type="text" name="contacto_identificador" placeholder="Usuario o número">
+                    </div>
+                </fieldset>
+
+                <button type="submit" id="enviar-aviso">Agregar este aviso de adopción</button>
+            </form>
+        </div>
+    </main>
+    <script th:src="@{/js/validador.js}"></script> 
+    
+    <script th:inline="javascript">
+        const comunasData = [];
+        const selectedComunaId = null;
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const regionSelect = document.getElementById("region");
+            const comunaSelect = document.getElementById("comuna");
+
+            function actualizarComunas() {
+                const selectedRegionId = regionSelect.value;
+                comunaSelect.innerHTML = '<option value="">Seleccione una comuna</option>';
+                
+                if (selectedRegionId) {
+                    const comunasFiltradas = comunasData.filter(c => c.regionId == selectedRegionId);
+                    
+                    comunasFiltradas.forEach(comuna => {
+                        const option = document.createElement("option");
+                        option.value = comuna.id;
+                        option.textContent = comuna.nombre;
+                        
+                        if (comuna.id == selectedComunaId) {
+                            option.selected = true;
+                        }
+                        
+                        comunaSelect.appendChild(option);
+                    });
+                }
+            }
+            
+            regionSelect.addEventListener("change", actualizarComunas);
+            
+            if (regionSelect.value) {
+                actualizarComunas();
+            }
+        });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Animalia</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <header class="header">
+        <a th:href="@{/}"><img id="logo-id" th:src="@{/svg/Animalia.png}" alt="Logo de Animalia"></a>
+    </header>
+    <main>
+        <div class="botones">
+            <a th:href="@{/}" class="btn-nav">Inicio</a>
+            <a th:href="@{/agregar-aviso}" class="btn-nav">Agregar aviso de adopción</a>
+            <a th:href="@{/listado-avisos}" class="btn-nav">Ver listado de adopciones</a>
+            <a th:href="@{/estadisticas}" class="btn-nav">Estadísticas</a>
+        </div>
+        <div id="portada-seccion">
+            <h2>Últimos 5 Avisos de Adopción</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Cantidad y Tipo</th>
+                    <th>Comuna</th>
+                    <th>Fecha Publicación</th>
+                    <th>Detalles</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="aviso : ${avisos}">
+                    <td>
+                        <img th:if="${aviso.fotos != null && !aviso.fotos.isEmpty()}" 
+                             th:src="@{'/uploads/' + ${aviso.fotos[0].nombre_archivo}}" 
+                             alt="Foto" class="foto-pequena">
+                        <img th:unless="${aviso.fotos != null && !aviso.fotos.isEmpty()}" 
+                             th:src="@{/svg/placeholder.png}" 
+                             alt="Sin Foto" class="foto-pequena">
+                    </td>
+                    <td th:text="${aviso.cantidad + ' ' + aviso.tipo}">1 gato</td>
+                    <td th:text="${aviso.comuna.nombre}">Santiago</td>
+                    <td th:text="${#temporals.format(aviso.fechaIngreso, 'yyyy-MM-dd')}">2025-06-02</td>
+                    <td>
+                        <a th:href="@{'/detalle/' + ${aviso.id}}">Ver detalles</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(avisos)}">
+                    <td colspan="5">No hay avisos disponibles por el momento.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

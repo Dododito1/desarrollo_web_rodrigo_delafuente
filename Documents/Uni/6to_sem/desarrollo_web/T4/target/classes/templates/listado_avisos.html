@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Adopciones</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    
+    <header class="header">
+        <a th:href="@{/}"><img id="logo-id" th:src="@{/svg/Animalia.png}" alt="Logo de Animalia"></a>
+    </header>
+    <main>
+        <div class="botones">
+            <a th:href="@{/}" class="btn-nav">Inicio</a>
+            <a th:href="@{/agregar-aviso}" class="btn-nav">Agregar aviso de adopción</a>
+            <a th:href="@{/listado-avisos}" class="btn-nav">Ver listado de adopciones</a>
+            <a th:href="@{/estadisticas}" class="btn-nav">Estadísticas</a>
+        </div>
+
+        <div>
+            <h3>Listado de Adopciones</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha publicación</th>
+                    <th>Sector</th>
+                    <th>Cantidad Tipo Edad</th>
+                    <th>Comuna</th>
+                    <th>Nota</th>
+                    <th>Evaluar</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="aviso : ${paginacion.content}">
+                    <td th:text="${aviso.id}">1</td>
+                    <td th:text="${#temporals.format(aviso.fechaIngreso, 'yyyy-MM-dd')}">2025-06-02</td>
+                    <td th:text="${aviso.sector != null ? aviso.sector : '-'}">Beauchef 859</td>
+                    <td th:text="${aviso.cantidad + ' ' + aviso.tipo + ' ' + aviso.edad + ' ' + (aviso.unidad_medida.name() == 'm' ? 'meses' : 'años')}">1 gato 2 meses</td>
+                    <td th:text="${aviso.comuna.nombre}">Santiago</td>
+                    
+                    <td>
+                        <span th:id="'nota-span-' + ${aviso.id}" th:text="${promedios.get(aviso.id) != null ? #numbers.formatDecimal(promedios.get(aviso.id), 1, 1) : '-'}">
+                            -
+                        </span>
+                    </td>
+
+                    <td>
+                        <form th:id="'form-evaluar-' + ${aviso.id}" 
+                              th:data-aviso-id="${aviso.id}" 
+                              class="form-evaluar"
+                              novalidate> 
+                            
+                            <select th:id="'select-nota-' + ${aviso.id}" class="select-nota" required>
+                                <option value="">Nota</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                            </select>
+                            <button type="submit">Enviar</button>
+                            <span th:id="'error-evaluar-' + ${aviso.id}" class="error-msg-inline"></span>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${paginacion.empty}">
+                    <td colspan="7">No hay avisos disponibles por el momento.</td>
+                </tr>
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                <a th:if="${paginacion.hasPrevious()}" th:href="@{/listado-avisos(page=${paginacion.number - 1})}">&laquo; Anteriores</a>
+                <span>Página </span>
+                <span th:text="${paginacion.number + 1}">1</span>
+                <span> de </span>
+                <span th:text="${paginacion.totalPages}">1</span>
+                <a th:if="${paginacion.hasNext()}" th:href="@{/listado-avisos(page=${paginacion.number + 1})}">Siguientes &raquo;</a>
+            </div>
+        </div>
+    </main>
+
+    <script th:src="@{/js/evaluacion.js}"></script>
+</body>
+</html>
